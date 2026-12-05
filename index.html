@@ -125,7 +125,7 @@ legend{font:600 15px Inter,sans-serif;color:var(--gold);margin-bottom:8px}
 .tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl tr.tot td{font-weight:700;border-bottom:2px solid var(--navy)}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
-.upsell{background:var(--bg);border:2px solid var(--gold);border-radius:8px;padding:20px;display:grid;gap:12px}
+.upsell{overflow-wrap:anywhere;background:var(--bg);border:2px solid var(--gold);border-radius:8px;padding:20px;display:grid;gap:12px}
 .upsell ul{margin:0;padding-left:20px}
 .disc{font-size:12px;line-height:1.5;color:#3A4250;border-top:1px solid var(--navy);padding-top:12px}
 .repbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
@@ -236,7 +236,8 @@ footer a{color:var(--gold2)}
     <article class="rep" id="rep"></article>
     <div class="repbar">
       <button class="btn navy" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
-      <a class="btn gold" id="wa2" href="#" target="_blank" rel="noopener">Commander l'étude complète</a>
+      <a class="btn gold" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" target="_blank" rel="noopener">Payer mon étude · 149 €</a>
+      <a class="btn ghost" id="wa2" href="#" target="_blank" rel="noopener">Envoyer ma simulation sur WhatsApp</a>
     </div>
   </div>
 </div></section>
@@ -274,7 +275,9 @@ footer a{color:var(--gold2)}
         <li>Conditions à réunir et liste des pièces</li>
         <li>Rapport PDF prêt à présenter à votre banque</li>
       </ul>
-      <a class="btn gold" id="wa3" href="#" target="_blank" rel="noopener">Commander mon étude · 149 €</a>
+      <a class="btn gold" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" target="_blank" rel="noopener">Payer mon étude · 149 €</a>
+      <a class="btn ghost" id="wa3" href="#" target="_blank" rel="noopener" style="margin-top:0">Une question avant ? WhatsApp</a>
+      <span class="small">Paiement sécurisé par carte ou Apple Pay. Ensuite, envoyez-moi les informations du bien sur WhatsApp ou par e-mail : je vous confirme la commande et vous recevez votre facture.</span>
       <span class="small">Échange de 20 minutes offert pour cadrer votre projet. <a href="cgv.html" style="color:#D9C28F">Conditions de vente</a></span>
     </div>
   </div>
@@ -358,7 +361,7 @@ function calc(){
 }
 function links(){
  const adr=$('adr').value.trim();
- const msg='Bonjour Wissam, j\'ai fait une simulation'+(adr?' pour un bien à '+adr:'')+' : prix '+eur(R.prix)+', travaux '+eur(R.trav)+', loyer '+eur(R.L)+'/mois, solde '+sgn(R.base)+'/mois. Je voudrais commander l\'étude complète à 149 €.';
+ const msg='Bonjour Wissam, j\'ai fait une simulation'+(adr?' pour un bien à '+adr:'')+' : prix '+eur(R.prix)+', travaux '+eur(R.trav)+', loyer '+eur(R.L)+'/mois, solde '+sgn(R.base)+'/mois. Je suis intéressé(e) par l\'étude complète à 149 €.';
  const u='https://wa.me/'+TEL+'?text='+encodeURIComponent(msg);
  $('wa2').href=u;$('wa3').href=u;
 }
@@ -402,7 +405,7 @@ function report(){
  '<div><h3>Trois scénarios</h3><div class="sc" style="margin:0">'+R.sc.map((s,i)=>'<div class="col'+(i===1?' base':'')+'"><h3 style="letter-spacing:0;text-transform:none;color:var(--soft);margin:0">'+s.t+'</h3><div class="big '+(s.cf>=0?'pos':'neg')+'">'+sgn(s.cf)+'</div><div class="hint">par mois · '+s.h+'</div></div>').join('')+'</div></div>'+
  '<div class="upsell"><strong style="font:600 20px Fraunces,serif">Avant de signer : l\'étude complète, 149 €</strong><p style="margin:0">Une erreur de chiffrage se paie chaque mois pendant 20 ans. Pour le prix d\'un dîner à deux, vérifiez tout avant de vous engager sur '+eur(R.cout)+'.</p>'+
  '<ul><li>Les 5 critères verrouillés ci-dessus et un avis de viabilité sur 18 points</li><li>Simulation des régimes fiscaux (nom propre, LMNP, SCI à l\'IR ou à l\'IS) et rentabilité après impôt</li><li>Plan de trésorerie sur 20 ans et tests de résistance (taux, vacance, travaux)</li><li>Conditions à réunir et liste des pièces, en PDF prêt pour la banque</li></ul>'+
- '<p style="margin:0"><b>149 € · rapport sous 72 h · échange de 20 minutes offert</b><br>Wissam Zamrani · 06 50 31 85 32 · wissam.zamrani@gmail.com</p></div>'+
+ '<p style="margin:0"><b>149 € · rapport sous 72 h · échange de 20 minutes offert</b><br>Paiement en ligne : <a href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" style="color:inherit">checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42</a><br>Wissam Zamrani · 06 50 31 85 32 · wissam.zamrani@gmail.com</p></div>'+
  '<div class="disc">Rapport automatique établi à partir des hypothèses saisies : simulation indicative, avant impôts, ne constituant ni un conseil en investissement, ni un conseil juridique ou fiscal, ni une offre de financement. Frais de notaire estimés à 8 %. Les résultats réels peuvent différer.</div>';
  links();
  $('rapport').hidden=false;
