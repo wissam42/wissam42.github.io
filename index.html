@@ -170,7 +170,7 @@ footer a{color:var(--gold2)}
   <p class="lead">Entrez le prix, le crédit et le loyer. Vous obtenez tout de suite un rapport gratuit : ce qui reste chaque mois, la résistance aux imprévus et un premier avis. Pour aller à la banque, je réalise l'étude complète.</p>
   <div class="row">
     <a class="btn gold" href="#simulateur">Obtenir mon rapport gratuit</a>
-    <a class="btn ghost" href="#offres">Voir l'étude complète</a>
+    <a class="btn ghost" href="#offres">Étude complète · 149 €</a>
   </div>
   <div class="proof">
     <div><strong>2 minutes</strong><span>pour votre rapport de 1er niveau</span></div>
@@ -231,6 +231,7 @@ footer a{color:var(--gold2)}
 <section class="band" id="offres" style="background:#EFEADD"><div class="wrap">
   <div class="eyebrow">Les études</div>
   <h2>Le rapport gratuit pour décider, l'étude complète pour financer</h2>
+  <p class="lead" style="margin-top:0">Une charge oubliée, des travaux sous-estimés, un régime fiscal mal choisi : en immobilier, une erreur de calcul se paie chaque mois, pendant toute la durée du crédit. L'étude complète la repère avant que vous signiez.</p>
   <div class="offers">
     <div class="offer">
       <h3>Rapport de 1er niveau</h3>
@@ -248,7 +249,8 @@ footer a{color:var(--gold2)}
     </div>
     <div class="offer pro">
       <h3>Étude complète</h3>
-      <div class="price">Sur devis <small>· sous 72 h</small></div>
+      <div class="price">149 € <small>· sous 72 h</small></div>
+      <p style="margin:0;color:#D5DBE5">Moins d'un mois de loyer, pour éviter une erreur que vous paieriez pendant 20 ans.</p>
       <ul>
         <li>Avis de viabilité et score sur 9 critères</li>
         <li>Phase de travaux et trésorerie de portage</li>
@@ -259,7 +261,7 @@ footer a{color:var(--gold2)}
         <li>Conditions à réunir et liste des pièces</li>
         <li>Rapport PDF prêt à présenter à votre banque</li>
       </ul>
-      <a class="btn gold" id="wa3" href="#" target="_blank" rel="noopener">Demander l'étude complète</a>
+      <a class="btn gold" id="wa3" href="#" target="_blank" rel="noopener">Commander mon étude · 149 €</a>
       <span class="small">Échange de 20 minutes offert pour cadrer votre projet.</span>
     </div>
   </div>
@@ -275,6 +277,7 @@ footer a{color:var(--gold2)}
     <div class="eyebrow">Questions fréquentes</div>
     <details><summary>Le rapport gratuit suffit-il pour la banque ?</summary><p>Il suffit pour savoir si un projet tient la route. La banque attendra en général un plan sur la durée du prêt, la fiscalité et des tests de résistance : c'est le contenu de l'étude complète.</p></details>
     <details><summary>Mes données sont-elles enregistrées ?</summary><p>Non. Le simulateur et le rapport gratuit sont calculés dans votre navigateur, rien n'est envoyé. Vous ne me transmettez vos chiffres que si vous demandez l'étude complète.</p></details>
+    <details><summary>Pourquoi payer 149 € alors que le simulateur est gratuit ?</summary><p>Le simulateur vous dit si un projet tient la route. L'étude complète vous dit s'il tient sur 20 ans, après impôt, face aux imprévus, et le présente comme une banque veut le lire. Choisir le mauvais régime fiscal ou sous-estimer des travaux peut coûter des milliers d'euros : 149 €, c'est le prix pour le savoir avant de signer.</p></details>
     <details><summary>Quel délai pour l'étude complète ?</summary><p>72 heures en général après réception des informations du bien (annonce, devis, loyers, conditions de prêt).</p></details>
     <details><summary>Travaillez-vous hors de la Loire ?</summary><p>Oui, l'analyse financière vaut partout. Ma connaissance du marché local porte sur Saint-Étienne, Firminy et la vallée de l'Ondaine.</p></details>
   </div>
@@ -339,7 +342,7 @@ function calc(){
 }
 function links(){
  const adr=$('adr').value.trim();
- const msg='Bonjour Wissam, j\'ai fait une simulation'+(adr?' pour un bien à '+adr:'')+' : prix '+eur(R.prix)+', travaux '+eur(R.trav)+', loyer '+eur(R.L)+'/mois, solde '+sgn(R.base)+'/mois. Je voudrais l\'étude complète.';
+ const msg='Bonjour Wissam, j\'ai fait une simulation'+(adr?' pour un bien à '+adr:'')+' : prix '+eur(R.prix)+', travaux '+eur(R.trav)+', loyer '+eur(R.L)+'/mois, solde '+sgn(R.base)+'/mois. Je voudrais commander l\'étude complète à 149 €.';
  const u='https://wa.me/'+TEL+'?text='+encodeURIComponent(msg);
  $('wa2').href=u;$('wa3').href=u;
 }
@@ -381,9 +384,9 @@ function report(){
  '<div><h3>Le mois type</h3><table class="tbl">'+cfRow('Loyer encaissé (vacance déduite)',R.enc,0)+cfRow('Crédit et assurance',R.credit,1)+cfRow('Charges non récupérables',R.copNR,1)+cfRow('Taxe foncière',R.tf/12,1)+cfRow('Assurance PNO et entretien',(R.pno+R.ent)/12,1)+
  '<tr class="tot"><td>Reste chaque mois</td><td class="'+(R.base>=0?'pos':'neg')+'">'+sgn(R.base)+'</td></tr></table></div></div>'+
  '<div><h3>Trois scénarios</h3><div class="sc" style="margin:0">'+R.sc.map((s,i)=>'<div class="col'+(i===1?' base':'')+'"><h3 style="letter-spacing:0;text-transform:none;color:var(--soft);margin:0">'+s.t+'</h3><div class="big '+(s.cf>=0?'pos':'neg')+'">'+sgn(s.cf)+'</div><div class="hint">par mois · '+s.h+'</div></div>').join('')+'</div></div>'+
- '<div class="upsell"><strong style="font:600 20px Fraunces,serif">Pour présenter ce projet à votre banque : l\'étude complète</strong>'+
+ '<div class="upsell"><strong style="font:600 20px Fraunces,serif">Avant de signer : l\'étude complète, 149 €</strong><p style="margin:0">Une erreur de chiffrage se paie chaque mois pendant 20 ans. Pour le prix d\'un dîner à deux, vérifiez tout avant de vous engager sur '+eur(R.cout)+'.</p>'+
  '<ul><li>Les 5 critères verrouillés ci-dessus et un avis de viabilité sur 18 points</li><li>Comparatif fiscal (nom propre, LMNP, SCI à l\'IR ou à l\'IS) et rentabilité après impôt</li><li>Plan de trésorerie sur 20 ans et tests de résistance (taux, vacance, travaux)</li><li>Conditions à réunir et liste des pièces, en PDF prêt pour la banque</li></ul>'+
- '<p style="margin:0">Wissam Zamrani · 06 50 31 85 32 · wissam.zamrani@gmail.com</p></div>'+
+ '<p style="margin:0"><b>149 € · rapport sous 72 h · échange de 20 minutes offert</b><br>Wissam Zamrani · 06 50 31 85 32 · wissam.zamrani@gmail.com</p></div>'+
  '<div class="disc">Rapport automatique établi à partir des hypothèses saisies : simulation indicative, avant impôts, ne constituant ni un conseil en investissement, ni un conseil juridique ou fiscal, ni une offre de financement. Frais de notaire estimés à 8 %. Les résultats réels peuvent différer.</div>';
  links();
  $('rapport').hidden=false;
