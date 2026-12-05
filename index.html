@@ -97,7 +97,7 @@ legend{font:600 15px Inter,sans-serif;color:var(--gold);margin-bottom:8px}
 .gen input{font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 /* report */
 #rapport[hidden]{display:none}
-#rapport,#simulateur,#offres,#faq{scroll-margin-top:80px}
+#rapport,#simulateur,#offres,#faq,#pourquoi{scroll-margin-top:80px}
 .rep{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px);display:grid;gap:26px}
 .rep .run{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6B5320;border-bottom:1px solid var(--navy);padding-bottom:10px}
 .rep h2{font-size:clamp(24px,3vw,32px);margin:0}
@@ -130,6 +130,23 @@ legend{font:600 15px Inter,sans-serif;color:var(--gold);margin-bottom:8px}
 .upsell ul{margin:0;padding-left:20px}
 .disc{font-size:12px;line-height:1.5;color:#3A4250;border-top:1px solid var(--navy);padding-top:12px}
 .repbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.ex div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.ex strong{display:block;font:600 clamp(28px,3.4vw,40px)/1 Fraunces,serif;margin-bottom:8px}
+.ex span{color:var(--soft);font-size:15px}
+.cmp{width:100%;border-collapse:collapse;margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:var(--navy);color:#F7F4EC;font-weight:600}
+.cmp thead th:last-child{color:var(--gold2)}
+.cmp td:first-child{font-weight:600;width:22%}
+.cmp td:last-child{background:#FBF8F0}
+@media(max-width:640px){.cmp{font-size:13px}.cmp th,.cmp td{padding:9px 8px}}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:24px}
+.doc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.doc .pg{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.doc h3{font-size:22px}
+.doc ul{margin:0;padding-left:20px;color:var(--soft)}
+.doc p{margin:0;color:var(--soft)}
 /* offer */
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:28px}
 .offer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px}
@@ -171,6 +188,7 @@ footer a{color:var(--gold2)}
   <a class="brand" href="#"><img src="logo/logo-96.png" alt="" width="40" height="40"><span>Wissam Zamrani<small>Investir comme une entreprise</small></span></a>
   <nav>
     <a href="#simulateur">Simulateur</a>
+    <a href="#pourquoi">Pourquoi</a>
     <a href="#offres">Études</a>
     <a href="#faq">Questions</a>
     <a class="btn navy" href="#simulateur">Rapport gratuit</a>
@@ -243,6 +261,45 @@ footer a{color:var(--gold2)}
   </div>
 </div></section>
 
+<section class="band" id="pourquoi"><div class="wrap">
+  <div class="eyebrow">Pourquoi une étude complète</div>
+  <h2>Le rapport gratuit montre un mois. L'étude montre vingt ans.</h2>
+  <p class="lead" style="margin-top:0">Exemple réel, anonymisé : un immeuble de 5 logements à rénover, 214 600 € investis dont 200 000 € empruntés. Voici ce que l'étude complète a révélé, et qu'aucun simulateur gratuit ne montre.</p>
+  <div class="ex">
+    <div><strong class="pos">+286 €</strong><span>par mois dans le cas prévu…</span></div>
+    <div><strong class="neg">−468 €</strong><span>par mois si les loyers baissent, que le logement reste vide 2 mois et que les taux montent.</span></div>
+    <div><strong>+100 000 €</strong><span>d'écart d'enrichissement sur 20 ans selon le régime fiscal choisi, pour le même immeuble.</span></div>
+    <div><strong>4 122 €</strong><span>de réserve à prévoir avant de signer : pendant les travaux, la trésorerie tombait à 85 €.</span></div>
+  </div>
+  <table class="cmp">
+    <thead><tr><th></th><th>Rapport gratuit</th><th>Étude complète · 149 €</th></tr></thead>
+    <tbody>
+      <tr><td>Durée analysée</td><td>Un mois type</td><td>20 ans, année par année</td></tr>
+      <tr><td>Hypothèses</td><td>Les vôtres, non vérifiées</td><td>Vérifiées avec le marché local, avec le niveau de preuve de chaque donnée</td></tr>
+      <tr><td>Critères</td><td>4</td><td>9, avec un avis de viabilité sur 18 points</td></tr>
+      <tr><td>Imprévus</td><td>Un scénario dégradé</td><td>Seuils de rupture, 3 scénarios et 1 000 cas simulés</td></tr>
+      <tr><td>Fiscalité</td><td>—</td><td>7 régimes simulés côte à côte</td></tr>
+      <tr><td>Travaux</td><td>—</td><td>Trésorerie pendant le chantier et le différé de crédit</td></tr>
+      <tr><td>Banque</td><td>—</td><td>Dossier bancaire complet, scoring et règles HCSF</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eyebrow" style="margin-top:56px">Ce que vous recevez</div>
+  <h2>Trois documents, près de 50 pages d'analyse</h2>
+  <div class="docs">
+    <div class="doc"><div class="pg">Rapport premium · 8 pages</div><h3>Le projet tient-il ?</h3>
+      <ul><li>Avis de viabilité sur 9 critères</li><li>Plan de financement et trésorerie</li><li>Seuils de rupture : jusqu'où le projet résiste</li><li>1 000 cas simulés et probabilité de réussite</li><li>Conditions à réunir et pièces à demander</li></ul>
+      <p>Pour décider : oui, non, ou oui à condition de…</p></div>
+    <div class="doc"><div class="pg">Dossier de synthèse · 10 pages</div><h3>Le projet en un coup d'œil</h3>
+      <ul><li>Les chiffres clés sur une page</li><li>Loyers, charges, crédit et impôt sur 20 ans</li><li>Simulation des 7 régimes fiscaux côte à côte</li><li>Valeur créée par les travaux et revente</li></ul>
+      <p>Pour présenter le projet à un associé, un conjoint ou votre expert-comptable.</p></div>
+    <div class="doc"><div class="pg">Dossier bancaire · 31 pages</div><h3>Prêt pour votre banquier</h3>
+      <ul><li>Taux d'endettement selon les règles HCSF</li><li>Reste à vivre, saut de charge, couverture de la dette</li><li>Score bancaire sur 100</li><li>Tableaux détaillés année par année</li><li>Revente d'un lot et mainlevée de l'hypothèque</li></ul>
+      <p>Assez solide pour le présenter à plusieurs banques et les mettre en concurrence.</p></div>
+  </div>
+  <p class="small" style="margin-top:16px">Simulations à faire valider par votre expert-comptable et votre banque : l'étude est une aide à la décision, pas un conseil fiscal ni une offre de prêt.</p>
+</div></section>
+
 <section class="band" id="offres" style="background:#EFEADD"><div class="wrap">
   <div class="eyebrow">Les études</div>
   <h2>Le rapport gratuit pour décider, l'étude complète pour financer</h2>
@@ -274,7 +331,7 @@ footer a{color:var(--gold2)}
         <li>Plan de trésorerie et patrimoine sur 20 ans</li>
         <li>Valeur créée et stratégie de revente</li>
         <li>Conditions à réunir et liste des pièces</li>
-        <li>Rapport PDF prêt à présenter à votre banque</li>
+        <li>3 documents PDF : rapport premium, dossier de synthèse, dossier bancaire</li>
       </ul>
       <a class="btn gold" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" target="_blank" rel="noopener">Payer mon étude · 149 €</a>
       <a class="btn ghost" id="wa3" href="#" target="_blank" rel="noopener" style="margin-top:0">Une question avant ? WhatsApp</a>
@@ -298,6 +355,10 @@ footer a{color:var(--gold2)}
     <details><summary>Le rapport gratuit suffit-il pour la banque ?</summary><p>Il suffit pour savoir si un projet tient la route. La banque attendra en général un plan sur la durée du prêt, la fiscalité et des tests de résistance : c'est le contenu de l'étude complète.</p></details>
     <details><summary>Mes données sont-elles enregistrées ?</summary><p>Non. Le simulateur et le rapport gratuit sont calculés dans votre navigateur, rien n'est envoyé. Vous ne me transmettez vos chiffres que si vous demandez l'étude complète.</p></details>
     <details><summary>Pourquoi payer 149 € alors que le simulateur est gratuit ?</summary><p>Le simulateur vous dit si un projet tient la route. L'étude complète vous dit s'il tient sur 20 ans, après impôt, face aux imprévus, et le présente comme une banque veut le lire. Choisir le mauvais régime fiscal ou sous-estimer des travaux peut coûter des milliers d'euros : 149 €, c'est le prix pour le savoir avant de signer.</p></details>
+    <details><summary>149 €, ce n'est pas cher pour un simple calcul ?</summary><p>Ce n'est pas un simple calcul : ce sont trois documents et près de 50 pages d'analyse. Et c'est moins d'un mois de loyer. Dans notre exemple, deux mois de vacance non prévus coûtaient environ 5 400 € par an.</p></details>
+    <details><summary>Je peux le faire moi-même avec un tableur, non ?</summary><p>Les loyers et la mensualité, oui. Les 7 régimes fiscaux, l'amortissement par composants, les règles bancaires HCSF, la plus-value à la revente et 1 000 scénarios simulés, c'est une autre affaire. C'est précisément ce que l'étude vous apporte.</p></details>
+    <details><summary>Ma banque ne fera-t-elle pas les calculs ?</summary><p>Votre banque calcule si elle peut vous prêter, pas si le projet vous enrichit. Et un dossier préparé, qui répond à ses questions avant qu'elle les pose, se négocie mieux.</p></details>
+    <details><summary>Mon projet est simple, ai-je besoin d'une étude ?</summary><p>Si le projet est bon, l'étude le confirme et vous donne votre marge de sécurité exacte. Pouvoir dire oui sereinement a aussi de la valeur.</p></details>
     <details><summary>Quel délai pour l'étude complète ?</summary><p>72 heures en général après réception des informations du bien (annonce, devis, loyers, conditions de prêt).</p></details>
     <details><summary>Travaillez-vous hors de la Loire ?</summary><p>Oui, l'analyse financière vaut partout. Ma connaissance du marché local porte sur Saint-Étienne, Firminy et la vallée de l'Ondaine.</p></details>
   </div>
