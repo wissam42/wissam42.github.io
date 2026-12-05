@@ -146,7 +146,7 @@ legend{font:600 15px Inter,sans-serif;color:var(--gold);margin-bottom:8px}
 .offer .btn{margin-top:auto}
 /* about/faq */
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start}
-.me{margin-bottom:18px}.me img,.me .ini{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold2);display:grid;place-items:center;background:var(--navy);color:var(--gold2);font:600 40px Fraunces,serif}
+.social a{font-weight:600;color:var(--gold)}.me{margin-bottom:18px}.me img,.me .ini{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold2);display:grid;place-items:center;background:var(--navy);color:var(--gold2);font:600 40px Fraunces,serif}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{font-weight:600;cursor:pointer;font-size:17px}
 details p{color:var(--soft);margin:10px 0 0}
@@ -184,6 +184,7 @@ footer a{color:var(--gold2)}
     <a class="btn gold" href="#simulateur">Obtenir mon rapport gratuit</a>
     <a class="btn ghost" href="#offres">Étude complète · 149 €</a>
   </div>
+  <p style="margin:22px 0 0;font:600 clamp(18px,2vw,22px) Fraunces,serif;color:#D9C28F">Une étude coûte 149 €. Une erreur coûte 20 ans de crédit.</p>
   <div class="proof">
     <div><strong>2 minutes</strong><span>pour votre rapport de 1er niveau</span></div>
     <div><strong>3 scénarios</strong><span>pessimiste, base et optimiste</span></div>
@@ -267,7 +268,7 @@ footer a{color:var(--gold2)}
         <li>Avis de viabilité et score sur 9 critères</li>
         <li>Phase de travaux et trésorerie de portage</li>
         <li>Tests de résistance : vacance, taux, travaux</li>
-        <li>Comparatif fiscal : nom propre, LMNP, SCI à l'IR ou à l'IS</li>
+        <li>Simulation des régimes fiscaux : nom propre, LMNP, SCI à l'IR ou à l'IS</li>
         <li>Plan de trésorerie et patrimoine sur 20 ans</li>
         <li>Valeur créée et stratégie de revente</li>
         <li>Conditions à réunir et liste des pièces</li>
@@ -285,6 +286,8 @@ footer a{color:var(--gold2)}
     <div class="eyebrow">Qui suis-je</div>
     <h2>Un investisseur qui chiffre avant d'acheter</h2>
     <p class="lead" style="margin-top:0">Je m'appelle Wissam Zamrani et j'investis à Saint-Étienne et dans la vallée de l'Ondaine. Ma méthode : traiter chaque bien comme une petite entreprise, avec un bilan, une trésorerie et des tests de résistance. Je vous aide à faire de même, sans jargon.</p>
+    <p style="color:var(--soft);margin:12px 0 0">Je suis aussi mandataire immobilier du réseau Propriétés-privées, à Unieux. Je vous le dis d'emblée : si une étude porte sur un bien que je commercialise, je vous le signale avant de commencer.</p>
+    <p class="social" style="margin:16px 0 0"><a href="https://www.linkedin.com/company/wissam-zamrani-immobilier" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=1389565280917059" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.proprietes-privees.com/negociateur/wissam.zamrani" target="_blank" rel="noopener">Mes biens à vendre</a></p>
   </div>
   <div id="faq">
     <div class="eyebrow">Questions fréquentes</div>
@@ -298,7 +301,7 @@ footer a{color:var(--gold2)}
 
 <footer class="band"><div class="wrap">
   <p><strong style="color:#F7F4EC">Wissam Zamrani</strong> · Investisseur immobilier · Saint-Étienne et vallée de l'Ondaine<br>
-  <a href="tel:+33650318532">06 50 31 85 32</a> · <a href="mailto:wissam.zamrani@gmail.com">wissam.zamrani@gmail.com</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">Conditions de vente</a></p>
+  <a href="tel:+33650318532">06 50 31 85 32</a> · <a href="mailto:wissam.zamrani@gmail.com">wissam.zamrani@gmail.com</a> · <a href="https://www.linkedin.com/company/wissam-zamrani-immobilier" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=1389565280917059" target="_blank" rel="noopener">Facebook</a><br><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">Conditions de vente</a></p>
   <p class="small" style="color:#B8C2D1">Simulations indicatives, avant impôts, qui ne valent ni offre de prêt, ni conseil en investissement, juridique ou fiscal. À faire valider par les professionnels compétents (banque, expert-comptable, notaire).</p>
 </div></footer>
 
@@ -313,8 +316,8 @@ const F=[
 ];
 const P={
  libre:{nom:'Mon projet',prix:85000,travaux:10000,meuble:0,apport:10000,taux:3.91,duree:25,assur:0.30,loyer:720,vac:1,copro:80,recup:50,tf:900,pno:150,entretien:500},
- firminy:{nom:'Exemple : T4 Firminy · 50 000 €',prix:50000,travaux:3000,meuble:0,apport:0,taux:3.91,duree:25,assur:0.30,loyer:530,vac:1,copro:135,recup:60,tf:700,pno:150,entretien:300},
- ricamarie:{nom:'Exemple : maison La Ricamarie · 195 000 €',prix:195000,travaux:0,meuble:0,apport:20000,taux:3.91,duree:25,assur:0.30,loyer:1100,vac:1,copro:0,recup:0,tf:1724,pno:250,entretien:1000}
+ firminy:{nom:'Exemple : appartement T3 · 60 000 €',prix:60000,travaux:8000,meuble:0,apport:5000,taux:3.91,duree:25,assur:0.30,loyer:560,vac:1,copro:120,recup:60,tf:750,pno:150,entretien:300},
+ ricamarie:{nom:'Exemple : maison avec jardin · 180 000 €',prix:180000,travaux:5000,meuble:0,apport:20000,taux:3.91,duree:25,assur:0.30,loyer:1050,vac:1,copro:0,recup:0,tf:1500,pno:250,entretien:900}
 };
 const $=id=>document.getElementById(id);
 const form=$('form');
@@ -398,7 +401,7 @@ function report(){
  '<tr class="tot"><td>Reste chaque mois</td><td class="'+(R.base>=0?'pos':'neg')+'">'+sgn(R.base)+'</td></tr></table></div></div>'+
  '<div><h3>Trois scénarios</h3><div class="sc" style="margin:0">'+R.sc.map((s,i)=>'<div class="col'+(i===1?' base':'')+'"><h3 style="letter-spacing:0;text-transform:none;color:var(--soft);margin:0">'+s.t+'</h3><div class="big '+(s.cf>=0?'pos':'neg')+'">'+sgn(s.cf)+'</div><div class="hint">par mois · '+s.h+'</div></div>').join('')+'</div></div>'+
  '<div class="upsell"><strong style="font:600 20px Fraunces,serif">Avant de signer : l\'étude complète, 149 €</strong><p style="margin:0">Une erreur de chiffrage se paie chaque mois pendant 20 ans. Pour le prix d\'un dîner à deux, vérifiez tout avant de vous engager sur '+eur(R.cout)+'.</p>'+
- '<ul><li>Les 5 critères verrouillés ci-dessus et un avis de viabilité sur 18 points</li><li>Comparatif fiscal (nom propre, LMNP, SCI à l\'IR ou à l\'IS) et rentabilité après impôt</li><li>Plan de trésorerie sur 20 ans et tests de résistance (taux, vacance, travaux)</li><li>Conditions à réunir et liste des pièces, en PDF prêt pour la banque</li></ul>'+
+ '<ul><li>Les 5 critères verrouillés ci-dessus et un avis de viabilité sur 18 points</li><li>Simulation des régimes fiscaux (nom propre, LMNP, SCI à l\'IR ou à l\'IS) et rentabilité après impôt</li><li>Plan de trésorerie sur 20 ans et tests de résistance (taux, vacance, travaux)</li><li>Conditions à réunir et liste des pièces, en PDF prêt pour la banque</li></ul>'+
  '<p style="margin:0"><b>149 € · rapport sous 72 h · échange de 20 minutes offert</b><br>Wissam Zamrani · 06 50 31 85 32 · wissam.zamrani@gmail.com</p></div>'+
  '<div class="disc">Rapport automatique établi à partir des hypothèses saisies : simulation indicative, avant impôts, ne constituant ni un conseil en investissement, ni un conseil juridique ou fiscal, ni une offre de financement. Frais de notaire estimés à 8 %. Les résultats réels peuvent différer.</div>';
  links();
