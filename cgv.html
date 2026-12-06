@@ -9,6 +9,13 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <meta name="robots" content="noindex">
 <style>body{background:#F7F4EC;color:#0F1B2D;font:16px/1.6 Inter,system-ui,sans-serif;margin:0;padding:40px max(5vw,16px)}main{max-width:760px;margin:0 auto}h1,h2{font-family:Georgia,serif}a{color:#8A6A2B}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Invest Wissam">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0F1B2D">
 </head>
 <body><main>
 <p><a href="index.html">← Retour au site</a></p>
@@ -39,5 +46,6 @@
 
 <h2>8. Réclamations et litiges</h2>
 <p>Toute réclamation peut être adressée par e-mail à wissam.zamrani@gmail.com ; une réponse est apportée sous 15 jours. Les présentes conditions sont soumises au droit français.</p>
-</main></body>
+</main><script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
+</body>
 </html>
