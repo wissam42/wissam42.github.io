@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.wissam42.invest",
+  "appName": "Invest Wissam",
+  "webDir": "www",
+  "backgroundColor": "#0F1B2D",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}

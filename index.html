@@ -249,6 +249,11 @@ footer a{color:var(--gold2)}
  .crit,.tbl tr,.cols2>div,.sc,.upsell,.avis{break-inside:avoid}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Invest Wissam">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 
@@ -549,5 +554,6 @@ $('genbtn').addEventListener('click',report);
 load('libre');
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
 </body>
 </html>
