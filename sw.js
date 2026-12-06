@@ -16,6 +16,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Vidéos : requêtes partielles (Range), non mises en cache.
+  if (req.headers.has('range') || req.destination === 'video') return;
   e.respondWith(
     fetch(req).then(res => {
       const copy = res.clone();
