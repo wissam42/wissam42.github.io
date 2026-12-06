@@ -1,5 +1,5 @@
 // Service worker : permet l'installation et l'usage hors ligne du simulateur.
-const CACHE = 'wz-v1';
+const CACHE = 'wz-v2';
 const ASSETS = [
   './', 'index.html', 'cgv.html', 'mentions-legales.html',
   'fonts/fonts.css', 'fonts/inter.woff2', 'fonts/fraunces.woff2',
@@ -20,8 +20,11 @@ self.addEventListener('fetch', e => {
   if (req.headers.has('range') || req.destination === 'video') return;
   e.respondWith(
     fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
+      // Seules les réponses valides (200) sont mises en cache : pas de page 404 gardée hors ligne.
+      if (res.ok && res.status === 200 && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+      }
       return res;
     }).catch(() => caches.match(req).then(r => r || caches.match('index.html')))
   );
