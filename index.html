@@ -90,7 +90,7 @@
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--bg:#F7F4EC;--card:#fff;--ink:#0F1B2D;--soft:#3A4250;--line:#CFC8B6;--gold:#8A6A2B;--gold2:#D9C28F;--navy:#0F1B2D;--pos:#1d6b45;--neg:#a3271c;--warn:#7A4B0C}
+:root{--bg:#F7F4EC;--card:#fff;--ink:#0F1B2D;--soft:#3A4250;--line:#CFC8B6;--gold:#7A5C22;--gold2:#D9C28F;--navy:#0F1B2D;--pos:#1d6b45;--neg:#a3271c;--warn:#7A4B0C}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -144,8 +144,21 @@ legend{font:600 15px Inter,sans-serif;color:var(--gold);margin-bottom:8px}
 .f{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .f label{font-size:15px}
 .f .in{display:flex;align-items:center;gap:6px}
-.f input{width:100%;font:16px Inter,sans-serif;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right}
+.f input{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right}
+.f input[aria-invalid=true]{border:2px solid var(--neg);background:#FDF1EF}
+.f .err{grid-column:1/-1;font-size:13px;color:var(--neg);font-weight:600}
+.f .err:empty{display:none}
 .f span.u{font-size:13px;color:var(--soft);white-space:nowrap}
+#genbtn:disabled{opacity:.55;cursor:not-allowed}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;text-align:left;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--gold)}
+.consent a{color:inherit;text-decoration:underline}
+.consent-msg{font-size:13px;font-weight:700;color:var(--neg)}
+.offer.pro .consent-msg{color:#F3B4AA}
+.consent-msg:empty{display:none}
+.repbar .consent,.repbar .consent-msg{flex-basis:100%;max-width:640px}
+.repbar{flex-direction:column;align-items:center}
+.repbar .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .verdict{font:600 clamp(22px,2.6vw,28px)/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
 .sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
 .col{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px}
@@ -228,26 +241,28 @@ legend{font:600 15px Inter,sans-serif;color:var(--gold);margin-bottom:8px}
 .offer.pro .small{color:#B8C2D1}
 .offer h3{font-size:24px}
 .offer .price{font:600 36px Fraunces,serif}
-.offer .price small{font:500 15px Inter,sans-serif;opacity:.8}
+.offer .price small{font:500 15px Inter,sans-serif;color:var(--soft)}
+.offer.pro .price small{color:#B8C2D1}
 .offer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .offer li{padding-left:26px;position:relative}
 .offer li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
 .offer.pro li::before{color:var(--gold2)}
-.offer li.no{opacity:.5}
+.offer li.no{color:#5F6570;text-decoration:line-through}
 .offer li.no::before{content:"–"}
 .offer .btn{margin-top:auto}
 /* about/faq */
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start}
 .social a{font-weight:600;color:var(--gold)}.me{margin-bottom:18px}.me img,.me .ini{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold2);display:grid;place-items:center;background:var(--navy);color:var(--gold2);font:600 40px Fraunces,serif}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{font-weight:600;cursor:pointer;font-size:17px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px;padding:10px 0;min-height:44px}
+details[open]{padding-bottom:14px}
 details p{color:var(--soft);margin:10px 0 0}
 footer{background:var(--navy);color:#D5DBE5;font-size:14px}
 footer a{color:var(--gold2)}
 @media print{
  @page{size:A4;margin:12mm}
  body{background:#fff}
- body>*:not(#rapport-band){display:none!important}
+ body>*:not(main),main>*:not(#rapport-band){display:none!important}
  #rapport-band{padding:0}
  .rep{border:0;padding:0;max-width:none}
  .repbar,.noprint{display:none!important}
@@ -274,6 +289,7 @@ footer a{color:var(--gold2)}
   </nav>
 </div></header>
 
+<main>
 <section class="band hero"><div class="wrap">
  <div class="hero-grid"><div class="hero-txt">
   <div class="eyebrow">Saint-Étienne · Firminy · Vallée de l'Ondaine</div>
@@ -317,7 +333,7 @@ footer a{color:var(--gold2)}
     <section class="panel" aria-label="Réglages">
       <div class="presets" id="presets"></div>
       <form id="form" autocomplete="off"></form>
-      <p class="small">Frais de notaire estimés à 8 % (ancien). Taux moyens de décembre 2026 : 3,80 % sur 20 ans, 3,91 % sur 25 ans.</p>
+      <p class="small">Frais de notaire estimés à 8 % (ancien). Le taux proposé dans les exemples (3,91 % sur 25 ans) est indicatif : remplacez-le par le taux proposé par votre banque. Les nombres décimaux s'écrivent avec une virgule ou un point.</p>
     </section>
     <section class="panel res" aria-live="polite">
       <p class="verdict" id="verdict"></p>
@@ -342,9 +358,13 @@ footer a{color:var(--gold2)}
   <div id="rapport" hidden>
     <article class="rep" id="rep"></article>
     <div class="repbar">
-      <button class="btn navy" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
-      <a class="btn gold" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" target="_blank" rel="noopener">Payer mon étude · 149 €</a>
-      <a class="btn ghost" id="wa2" href="#" target="_blank" rel="noopener">Envoyer ma simulation sur WhatsApp</a>
+      <label class="consent"><input type="checkbox" class="cgv-ok"> <span>J'ai lu les <a href="cgv.html" target="_blank">conditions de vente</a>. Je demande que l'étude soit réalisée sans attendre la fin du délai de rétractation de 14 jours, et je reconnais perdre ce droit une fois l'étude entièrement remise.</span></label>
+      <p class="consent-msg" role="alert"></p>
+      <div class="acts">
+        <button class="btn navy" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+        <a class="btn gold pay" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" target="_blank" rel="noopener">Payer mon étude · 149 €</a>
+        <a class="btn ghost" id="wa2" href="#" target="_blank" rel="noopener">Envoyer ma simulation sur WhatsApp</a>
+      </div>
     </div>
   </div>
 </div></section>
@@ -409,7 +429,7 @@ footer a{color:var(--gold2)}
     </div>
     <div class="offer pro">
       <h3>Étude complète</h3>
-      <div class="price">149 € <small>· sous 72 h</small></div>
+      <div class="price">149 € <small>· sous 72 h ouvrées</small></div>
       <p style="margin:0;color:#D5DBE5">Moins d'un mois de loyer, pour éviter une erreur que vous paieriez pendant 20 ans.</p>
       <ul>
         <li>Avis de viabilité et score sur 9 critères</li>
@@ -421,7 +441,9 @@ footer a{color:var(--gold2)}
         <li>Conditions à réunir et liste des pièces</li>
         <li>3 documents PDF : rapport premium, dossier de synthèse, dossier bancaire</li>
       </ul>
-      <a class="btn gold" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" target="_blank" rel="noopener">Payer mon étude · 149 €</a>
+      <label class="consent"><input type="checkbox" class="cgv-ok"> <span>J'ai lu les <a href="cgv.html" target="_blank">conditions de vente</a>. Je demande que l'étude soit réalisée sans attendre la fin du délai de rétractation de 14 jours, et je reconnais perdre ce droit une fois l'étude entièrement remise.</span></label>
+      <p class="consent-msg" role="alert" style="margin:0"></p>
+      <a class="btn gold pay" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" target="_blank" rel="noopener">Payer mon étude · 149 €</a>
       <a class="btn ghost" id="wa3" href="#" target="_blank" rel="noopener" style="margin-top:0">Une question avant ? WhatsApp</a>
       <span class="small">Paiement sécurisé par carte ou Apple Pay. Ensuite, envoyez-moi les informations du bien sur WhatsApp ou par e-mail : je vous confirme la commande et vous recevez votre facture.</span>
       <span class="small">Échange de 20 minutes offert pour cadrer votre projet. <a href="cgv.html" style="color:#D9C28F">Conditions de vente</a></span>
@@ -447,10 +469,11 @@ footer a{color:var(--gold2)}
     <details><summary>Je peux le faire moi-même avec un tableur, non ?</summary><p>Les loyers et la mensualité, oui. Les 7 régimes fiscaux, l'amortissement par composants, les règles bancaires HCSF, la plus-value à la revente et 1 000 scénarios simulés, c'est une autre affaire. C'est précisément ce que l'étude vous apporte.</p></details>
     <details><summary>Ma banque ne fera-t-elle pas les calculs ?</summary><p>Votre banque calcule si elle peut vous prêter, pas si le projet vous enrichit. Et un dossier préparé, qui répond à ses questions avant qu'elle les pose, se négocie mieux.</p></details>
     <details><summary>Mon projet est simple, ai-je besoin d'une étude ?</summary><p>Si le projet est bon, l'étude le confirme et vous donne votre marge de sécurité exacte. Pouvoir dire oui sereinement a aussi de la valeur.</p></details>
-    <details><summary>Quel délai pour l'étude complète ?</summary><p>72 heures en général après réception des informations du bien (annonce, devis, loyers, conditions de prêt).</p></details>
+    <details><summary>Quel délai pour l'étude complète ?</summary><p>72 heures ouvrées après réception des informations du bien (annonce, devis, loyers, conditions de prêt).</p></details>
     <details><summary>Travaillez-vous hors de la Loire ?</summary><p>Oui, l'analyse financière vaut partout. Ma connaissance du marché local porte sur Saint-Étienne, Firminy et la vallée de l'Ondaine.</p></details>
   </div>
 </div></section>
+</main>
 
 <footer class="band"><div class="wrap">
   <p><strong style="color:#F7F4EC">Wissam Zamrani</strong> · Investisseur immobilier · Saint-Étienne et vallée de l'Ondaine<br>
@@ -461,12 +484,14 @@ footer a{color:var(--gold2)}
 <script>
 {
 const TEL='33650318532';
+// [id, libellé, unité, minimum, maximum, nombre entier ?]
 const F=[
- ['Le bien',[['prix','Prix du bien','€'],['travaux','Travaux','€'],['meuble','Ameublement','€']]],
- ['Le crédit',[['apport','Apport','€'],['taux','Taux du crédit','%'],['duree','Durée','ans'],['assur','Assurance emprunteur','%']]],
- ['Les loyers',[['loyer','Loyer hors charges','€/mois'],['vac','Vacance locative','mois/an']]],
- ['Les charges',[['copro','Charges de copropriété','€/mois'],['recup','Part récupérable','%'],['tf','Taxe foncière','€/an'],['pno','Assurance PNO','€/an'],['entretien','Entretien','€/an']]]
+ ['Le bien',[['prix','Prix du bien','€',1000,20000000],['travaux','Travaux','€',0,10000000],['meuble','Ameublement','€',0,1000000]]],
+ ['Le crédit',[['apport','Apport','€',0,20000000],['taux','Taux du crédit','%',0,15],['duree','Durée','ans',1,30,1],['assur','Assurance emprunteur','%',0,2]]],
+ ['Les loyers',[['loyer','Loyer hors charges','€/mois',0,200000],['vac','Vacance locative','mois/an',0,12]]],
+ ['Les charges',[['copro','Charges de copropriété','€/mois',0,20000],['recup','Part récupérable','%',0,100],['tf','Taxe foncière','€/an',0,200000],['pno','Assurance PNO','€/an',0,50000],['entretien','Entretien','€/an',0,200000]]]
 ];
+const FL=F.flatMap(([,fs])=>fs);
 const P={
  libre:{nom:'Mon projet',prix:85000,travaux:10000,meuble:0,apport:10000,taux:3.91,duree:25,assur:0.30,loyer:720,vac:1,copro:80,recup:50,tf:900,pno:150,entretien:500},
  firminy:{nom:'Exemple : appartement T3 · 60 000 €',prix:60000,travaux:8000,meuble:0,apport:5000,taux:3.91,duree:25,assur:0.30,loyer:560,vac:1,copro:120,recup:60,tf:750,pno:150,entretien:300},
@@ -474,7 +499,7 @@ const P={
 };
 const $=id=>document.getElementById(id);
 const form=$('form');
-form.innerHTML=F.map(([lg,fs])=>'<fieldset><legend>'+lg+'</legend>'+fs.map(([id,l,u])=>'<div class="f"><label for="'+id+'">'+l+'</label><div class="in"><input id="'+id+'" type="number" inputmode="decimal" step="any" min="0"><span class="u">'+u+'</span></div></div>').join('')+'</fieldset>').join('');
+form.innerHTML=F.map(([lg,fs])=>'<fieldset><legend>'+lg+'</legend>'+fs.map(([id,l,u])=>'<div class="f"><label for="'+id+'">'+l+'</label><div class="in"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="e-'+id+'"><span class="u">'+u+'</span></div><span class="err" id="e-'+id+'"></span></div>').join('')+'</fieldset>').join('');
 const pr=$('presets');
 let cur='libre',R=null;
 pr.innerHTML=Object.entries(P).map(([k,v])=>'<button type="button" data-k="'+k+'">'+v.nom+'</button>').join('');
@@ -482,8 +507,27 @@ const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
 const sgn=n=>(n>=0?'+':'−')+Math.abs(Math.round(n)).toLocaleString('fr-FR')+' €';
 const pct=n=>n.toFixed(1).replace('.',',')+' %';
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function g(id){const x=parseFloat($(id).value);return isFinite(x)?x:0}
-function load(k){cur=k;const v=P[k];for(const [,fs] of F)for(const [id] of fs)$(id).value=v[id];pr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));calc()}
+const nfr=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const mv=v=>v<=0?'aucun mois vide':nfr(v)+' mois vide'+(v>1?'s':'');
+// Lecture d'un champ : accepte la virgule ou le point, ignore les espaces. NaN si vide ou invalide.
+function parse(s){s=String(s).replace(/[\s  ]/g,'').replace(',','.');return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN}
+function g(id){return parse($(id).value)}
+// Contrôle de tous les champs : renvoie le nombre d'erreurs et les affiche sous chaque champ.
+function validate(){
+ let n=0;
+ for(const [id,l,u,mi,ma,ent] of FL){
+  const el=$(id),raw=el.value.trim(),x=parse(raw);let m='';
+  if(raw==='')m='Champ obligatoire (mettez 0 si aucun).';
+  else if(!isFinite(x))m='Nombre invalide.';
+  else if(x<mi||x>ma)m='Valeur attendue entre '+nfr(mi)+' et '+nfr(ma)+' '+u+'.';
+  else if(ent&&x!==Math.round(x))m='Nombre entier attendu.';
+  el.setAttribute('aria-invalid',m?'true':'false');
+  $('e-'+id).textContent=m;
+  if(m)n++;
+ }
+ return n;
+}
+function load(k){cur=k;const v=P[k];for(const [id] of FL)$(id).value=String(v[id]).replace('.',',');pr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));calc()}
 function compute(){
  const prix=g('prix'),not=prix*0.08,trav=g('travaux'),meub=g('meuble'),cout=prix+not+trav+meub,apport=g('apport');
  const K=Math.max(0,cout-apport),r=g('taux')/1200,n=Math.max(1,g('duree'))*12;
@@ -491,42 +535,61 @@ function compute(){
  const copNR=g('copro')*(1-g('recup')/100);
  const fixes=copNR+(g('tf')+g('pno')+g('entretien'))/12;
  const L=g('loyer'),vac=g('vac');
- const sc=[['Pessimiste',L*0.9,Math.max(vac,2),'loyer −10 %, 2 mois vides'],['Base',L,vac,'vos hypothèses'],['Optimiste',L*1.05,Math.max(0,vac-1),'loyer +5 %, moins de vacance']]
-  .map(([t,l,v,h])=>({t,h,cf:l*(12-v)/12-credit-fixes}));
+ const vP=Math.min(12,Math.max(vac,2)),vO=Math.max(0,vac-1);
+ const sc=[['Pessimiste',L*0.9,vP,'loyer −10 %, '+mv(vP)],['Base',L,vac,'vos hypothèses'],['Optimiste',L*1.05,vO,'loyer +5 %, '+mv(vO)]]
+  .map(([t,l,v,h])=>({t,h,v,cf:l*(12-v)/12-credit-fixes}));
  const enc=L*(12-vac)/12;
  const brut=prix?L*12/prix*100:0,net=cout?(L*(12-vac)-fixes*12)/cout*100:0;
  const dscr=credit?(enc-fixes)/credit:9;
  return {prix,not,trav,meub,cout,apport,K,mens,ass,credit,copNR,fixes,L,vac,sc,enc,brut,net,dscr,base:sc[1].cf,duree:g('duree'),taux:g('taux'),tf:g('tf'),pno:g('pno'),ent:g('entretien')};
 }
 function calc(){
+ const nErr=validate();
+ if(nErr){
+  R=null;
+  $('verdict').textContent=nErr>1?nErr+' champs sont à corriger':'Un champ est à corriger';
+  $('sub').textContent='Les valeurs signalées en rouge sont vides ou impossibles. Le calcul et le rapport reprendront dès qu\'elles seront corrigées.';
+  $('sc').innerHTML=$('kpi').innerHTML=$('bars').innerHTML='';
+  $('genbtn').disabled=true;
+  $('rapport').hidden=true;
+  links();
+  return;
+ }
+ $('genbtn').disabled=false;
  R=compute();
  $('verdict').textContent=R.base>=0?'Le loyer paie le crédit et laisse '+sgn(R.base)+' par mois':'Il faut compléter de '+eur(-R.base)+' par mois';
- $('sub').textContent='Projet total '+eur(R.cout)+' (notaire '+eur(R.not)+'), emprunt '+eur(R.K)+' sur '+R.duree+' ans.';
+ $('sub').textContent='Projet total '+eur(R.cout)+' (notaire '+eur(R.not)+'), '+(R.K>0?'emprunt '+eur(R.K)+' sur '+R.duree+' ans.':'achat sans emprunt.');
  $('sc').innerHTML=R.sc.map((s,i)=>'<div class="col'+(i===1?' base':'')+'"><h3>'+s.t+'</h3><div class="big '+(s.cf>=0?'pos':'neg')+'">'+sgn(s.cf)+'</div><div class="hint">par mois · '+s.h+'</div></div>').join('');
  $('kpi').innerHTML=[[pct(R.brut),'rendement brut'],[pct(R.net),'rendement net de charges'],[eur(R.credit),'mensualité assurance comprise'],[eur(R.base*12),'solde sur un an']].map(([a,b])=>'<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('');
  const rows=[['Loyer encaissé',R.enc,0],['Crédit',R.credit,1],['Charges non récup.',R.copNR,1],['Taxe foncière',R.tf/12,1],['Assurance, entretien',(R.pno+R.ent)/12,1]];
  const mx=Math.max(...rows.map(x=>x[1]),1);
  $('bars').innerHTML=rows.map(([t,v,o])=>'<div class="bar"><span>'+t+'</span><span class="t"><i class="'+(o?'out':'')+'" style="width:'+(v/mx*100).toFixed(1)+'%"></i></span><b>'+(o?'−':'+')+eur(v)+'</b></div>').join('');
  links();
+ // Le rapport affiché reste toujours identique au simulateur.
+ if(!$('rapport').hidden)report(false);
 }
 function links(){
  const adr=$('adr').value.trim();
- const msg='Bonjour Wissam, j\'ai fait une simulation'+(adr?' pour un bien à '+adr:'')+' : prix '+eur(R.prix)+', travaux '+eur(R.trav)+', loyer '+eur(R.L)+'/mois, solde '+sgn(R.base)+'/mois. Je suis intéressé(e) par l\'étude complète à 149 €.';
+ const msg=R?'Bonjour Wissam, j\'ai fait une simulation'+(adr?' pour un bien à '+adr:'')+' : prix '+eur(R.prix)+', travaux '+eur(R.trav)+', loyer '+eur(R.L)+'/mois, solde '+sgn(R.base)+'/mois. Je suis intéressé(e) par l\'étude complète à 149 €.':'Bonjour Wissam, je suis intéressé(e) par l\'étude complète à 149 €.';
  const u='https://wa.me/'+TEL+'?text='+encodeURIComponent(msg);
  $('wa2').href=u;$('wa3').href=u;
 }
 // critères du rapport de 1er niveau
 function grade(v,a,b){return v>=a?2:v>=b?1:0}
 const TAG=[['ko','✖ Insuffisant'],['wa','⚠ À surveiller'],['ok','✔ Solide']];
-function report(){
+function report(scroll=true){
+ // Pas de rapport tant qu'une valeur est invalide.
+ if(validate()){$('rapport').hidden=true;return}
  R=compute();
  const adr=$('adr').value.trim()||'Bien non précisé',nom=$('nom').value.trim();
  const pess=R.sc[0].cf,apPct=R.cout?R.apport/R.cout*100:0;
  const C=[
-  ['Couverture de la dette',grade(R.dscr,1.2,1.0),'Loyers nets de charges = '+R.dscr.toFixed(2).replace('.',',')+' fois la mensualité de '+eur(R.credit)+'.'],
+  R.credit>0
+   ?['Couverture de la dette',grade(R.dscr,1.2,1.0),'Loyers nets de charges = '+R.dscr.toFixed(2).replace('.',',')+' fois la mensualité de '+eur(R.credit)+'.']
+   :['Couverture de la dette',2,'Achat sans crédit : aucune mensualité à couvrir.'],
   ['Autofinancement mensuel',grade(R.base,50,-100),sgn(R.base)+' par mois avant impôt, dans le scénario de base.'],
   ['Rendement',grade(R.brut,8,6),'Rendement brut de '+pct(R.brut)+', net de charges de '+pct(R.net)+'.'],
-  ['Résistance à un scénario dégradé',grade(pess,0,-100),'Avec un loyer −10 % et 2 mois de vacance, le solde passe à '+sgn(pess)+' par mois.']
+  ['Résistance à un scénario dégradé',grade(pess,0,-100),'Avec un loyer −10 % et '+nfr(R.sc[0].v)+' mois de vacance par an, le solde passe à '+sgn(pess)+' par mois.']
  ];
  const score=C.reduce((s,c)=>s+c[1],0),nKo=C.filter(c=>c[1]===0).length;
  let avis,txt;
@@ -549,23 +612,41 @@ function report(){
  '</div>'+
  '<div class="cols2"><div><h3>Le projet</h3><table class="tbl">'+
  '<tr><td>Prix du bien</td><td>'+eur(R.prix)+'</td></tr><tr><td>Frais de notaire (8 %)</td><td>'+eur(R.not)+'</td></tr><tr><td>Travaux</td><td>'+eur(R.trav)+'</td></tr><tr><td>Ameublement</td><td>'+eur(R.meub)+'</td></tr>'+
- '<tr class="tot"><td>Coût total</td><td>'+eur(R.cout)+'</td></tr><tr><td>Apport</td><td>'+eur(R.apport)+' ('+pct(apPct)+')</td></tr><tr><td>Emprunt sur '+R.duree+' ans à '+String(R.taux).replace('.',',')+' %</td><td>'+eur(R.K)+'</td></tr></table></div>'+
+ '<tr class="tot"><td>Coût total</td><td>'+eur(R.cout)+'</td></tr><tr><td>Apport</td><td>'+eur(R.apport)+' ('+pct(apPct)+')</td></tr>'+(R.K>0?'<tr><td>Emprunt sur '+R.duree+' ans à '+nfr(R.taux)+' %</td><td>'+eur(R.K)+'</td></tr>':'<tr><td>Emprunt</td><td>aucun (achat comptant)</td></tr>')+'</table></div>'+
  '<div><h3>Le mois type</h3><table class="tbl">'+cfRow('Loyer encaissé (vacance déduite)',R.enc,0)+cfRow('Crédit et assurance',R.credit,1)+cfRow('Charges non récupérables',R.copNR,1)+cfRow('Taxe foncière',R.tf/12,1)+cfRow('Assurance PNO et entretien',(R.pno+R.ent)/12,1)+
  '<tr class="tot"><td>Reste chaque mois</td><td class="'+(R.base>=0?'pos':'neg')+'">'+sgn(R.base)+'</td></tr></table></div></div>'+
  '<div><h3>Trois scénarios</h3><div class="sc" style="margin:0">'+R.sc.map((s,i)=>'<div class="col'+(i===1?' base':'')+'"><h3 style="letter-spacing:0;text-transform:none;color:var(--soft);margin:0">'+s.t+'</h3><div class="big '+(s.cf>=0?'pos':'neg')+'">'+sgn(s.cf)+'</div><div class="hint">par mois · '+s.h+'</div></div>').join('')+'</div></div>'+
  '<div class="upsell"><strong style="font:600 20px Fraunces,serif">Avant de signer : l\'étude complète, 149 €</strong><p style="margin:0">Une erreur de chiffrage se paie chaque mois pendant 20 ans. Pour le prix d\'un dîner à deux, vérifiez tout avant de vous engager sur '+eur(R.cout)+'.</p>'+
  '<ul><li>Les 5 critères verrouillés ci-dessus et un avis de viabilité sur 18 points</li><li>Simulation des régimes fiscaux (nom propre, LMNP, SCI à l\'IR ou à l\'IS) et rentabilité après impôt</li><li>Plan de trésorerie sur 20 ans et tests de résistance (taux, vacance, travaux)</li><li>Conditions à réunir et liste des pièces, en PDF prêt pour la banque</li></ul>'+
- '<p style="margin:0"><b>149 € · rapport sous 72 h · échange de 20 minutes offert</b><br>Paiement en ligne : <a href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" style="color:inherit">checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42</a><br>Wissam Zamrani · 06 50 31 85 32 · wissam.zamrani@gmail.com</p></div>'+
+ '<p style="margin:0"><b>149 € · rapport sous 72 h ouvrées · échange de 20 minutes offert</b><br>Paiement en ligne : <a class="pay" href="https://checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42" style="color:inherit">checkout.revolut.com/pay/0884cff3-2b2b-47c7-a6a1-479dade2dc42</a><br>Wissam Zamrani · 06 50 31 85 32 · wissam.zamrani@gmail.com</p></div>'+
  '<div class="disc">Rapport automatique établi à partir des hypothèses saisies : simulation indicative, avant impôts, ne constituant ni un conseil en investissement, ni un conseil juridique ou fiscal, ni une offre de financement. Frais de notaire estimés à 8 %. Les résultats réels peuvent différer.</div>';
  links();
  $('rapport').hidden=false;
- $('rapport').scrollIntoView({behavior:'smooth',block:'start'});
+ if(scroll)$('rapport').scrollIntoView({behavior:'smooth',block:'start'});
 }
 pr.addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(b.dataset.k)});
-form.addEventListener('input',calc);
+form.addEventListener('input',()=>{
+ // Dès qu'un chiffre est modifié, l'exemple n'est plus sélectionné.
+ if(cur){cur=null;pr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+ calc();
+});
 form.addEventListener('submit',e=>e.preventDefault());
-$('adr').addEventListener('input',links);
-$('genbtn').addEventListener('click',report);
+$('adr').addEventListener('input',()=>{if(!$('rapport').hidden&&R)report(false);else links()});
+$('nom').addEventListener('input',()=>{if(!$('rapport').hidden&&R)report(false)});
+// Paiement : accord exprès demandé avant (CGV, article 5).
+const oks=()=>document.querySelectorAll('.cgv-ok');
+document.addEventListener('change',e=>{if(e.target.classList.contains('cgv-ok')){oks().forEach(c=>c.checked=e.target.checked);if(e.target.checked)document.querySelectorAll('.consent-msg').forEach(m=>m.textContent='')}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a.pay');
+ if(!a||[...oks()].some(c=>c.checked))return;
+ e.preventDefault();
+ const box=a.closest('.repbar,.offer,.upsell')||document;
+ const c=(box.querySelector('.cgv-ok')||$('rapport').querySelector('.cgv-ok'));
+ const m=(box.querySelector('.consent-msg')||$('rapport').querySelector('.consent-msg'));
+ if(m)m.textContent='Cochez la case ci-dessus pour accéder au paiement.';
+ if(c){c.scrollIntoView({block:'center'});c.focus()}
+});
+$('genbtn').addEventListener('click',()=>report(true));
 load('libre');
 }
 </script>
